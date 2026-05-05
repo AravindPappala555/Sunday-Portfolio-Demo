@@ -3,356 +3,623 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aravind Pappala | Portfolio</title>
+    <title>Aravind Pappala | AI Engineer</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons (Devicons & FontAwesome) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
+        /* === GOTHAM COLOR SYSTEM & VARIABLES === */
         :root {
-            --royal-blue: #003366;
-            --gold: #D4AF37;
-            --ivory: #FFFFF0;
-            --white: #FFFFFF;
-            --text-main: #333333;
-            --text-light: #555555;
-            --card-bg: #FFFFFF;
+            --gotham-black: #050507;
+            --bat-grey: #111114;
+            --bat-card: #18181c;
+            --bat-border: #2a2a30;
+            --bat-yellow: #FBC02D; /* Cinematic Batman Gold/Yellow */
+            --bat-yellow-glow: rgba(251, 192, 45, 0.2);
+            --text-main: #EAEAEA;
+            --text-muted: #A0A0A0;
+            --glass-bg: rgba(5, 5, 7, 0.85);
+            
+            --font-heading: 'Times New Roman', Times, serif;
+            --font-body: 'Inter', sans-serif;
         }
 
+        /* === GLOBAL RESET & BASE === */
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+            cursor: none; /* Custom bat-cursor */
         }
 
         body {
-            font-family: 'Times New Roman', Times, serif;
-            background-color: var(--ivory);
+            background-color: var(--gotham-black);
             color: var(--text-main);
+            font-family: var(--font-body);
             line-height: 1.6;
-            scroll-behavior: smooth;
+            overflow-x: hidden;
         }
 
-        /* Typography */
-        h1, h2, h3, h4 {
-            color: var(--royal-blue);
+        h1, h2, h3, h4, h5 {
+            font-family: var(--font-heading);
             font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* === CUSTOM CURSOR === */
+        .cursor-glow {
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, var(--bat-yellow) 0%, transparent 70%);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+            opacity: 0.6;
+            transition: width 0.2s, height 0.2s, opacity 0.2s;
+            mix-blend-mode: screen;
+        }
+
+        /* === TYPOGRAPHY & UTILITIES === */
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            color: #FFFFFF;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
         }
         
-        h2 {
-            font-size: 2.2rem;
-            border-bottom: 2px solid var(--gold);
-            padding-bottom: 10px;
-            margin-bottom: 30px;
-            display: inline-block;
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background: var(--bat-yellow);
+            box-shadow: 0 0 10px var(--bat-yellow);
         }
 
-        /* Navigation */
-        nav {
-            position: sticky;
-            top: 0;
-            background-color: var(--royal-blue);
-            padding: 15px 0;
-            z-index: 1000;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-
-        nav a {
-            color: var(--white);
-            text-decoration: none;
-            margin: 0 15px;
-            font-size: 1.1rem;
-            letter-spacing: 1px;
-            transition: color 0.3s ease;
-        }
-
-        nav a:hover {
-            color: var(--gold);
-        }
-
-        /* Sections */
-        section {
-            padding: 80px 20px;
-            max-width: 1100px;
+        .container {
+            max-width: 1200px;
             margin: 0 auto;
+            padding: 100px 20px;
         }
 
-        /* Hero Section */
+        /* === ANIMATIONS === */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* === NAVBAR (DARK FROSTED GLASS) === */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(251, 192, 45, 0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .nav-content a {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            position: relative;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        .nav-content a:hover {
+            color: var(--bat-yellow);
+            text-shadow: 0 0 8px var(--bat-yellow-glow);
+        }
+
+        /* === HERO SECTION === */
         #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             text-align: center;
-            padding: 120px 20px;
-            background: linear-gradient(rgba(255, 255, 240, 0.9), rgba(255, 255, 240, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect width="100" height="100" fill="%23003366"/></svg>');
-            border-bottom: 4px solid var(--gold);
+            position: relative;
+            background: radial-gradient(circle at center, #1a1a24 0%, var(--gotham-black) 70%);
+            padding: 0 20px;
+            overflow: hidden;
         }
 
-        #hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 10px;
+        /* Bat-signal subtle glow effect in the background */
+        #hero::before {
+            content: '';
+            position: absolute;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, var(--bat-yellow-glow) 0%, transparent 60%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.3;
+            animation: pulseGlow 4s infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.2; }
+            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.4; }
+        }
+
+        .hero-name {
+            font-size: 5.5rem;
+            margin-bottom: 15px;
+            color: #FFFFFF;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 20px rgba(0,0,0,0.9);
+            z-index: 1;
+        }
+
+        .typewriter {
+            font-family: var(--font-body);
+            font-size: 1.5rem;
+            color: var(--bat-yellow);
+            font-weight: 400;
+            border-right: 2px solid var(--bat-yellow);
+            white-space: nowrap;
+            overflow: hidden;
+            margin: 0 auto 30px auto;
+            z-index: 1;
+            letter-spacing: 1px;
+        }
+
+        .hero-summary {
+            max-width: 750px;
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            margin-bottom: 50px;
+            z-index: 1;
+            line-height: 1.8;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            background: transparent;
+            color: var(--bat-yellow);
+            border: 1px solid var(--bat-yellow);
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
             letter-spacing: 2px;
             text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); /* Angular, aggressive cut */
         }
 
-        #hero h3 {
-            font-size: 1.8rem;
-            color: var(--gold);
-            margin-bottom: 25px;
+        .btn:hover {
+            background: var(--bat-yellow);
+            color: var(--gotham-black);
+            box-shadow: 0 0 25px var(--bat-yellow-glow);
         }
 
-        #hero p {
-            font-size: 1.2rem;
-            max-width: 800px;
-            margin: 0 auto;
-            color: var(--text-light);
+        /* === SKILLS SECTION (DARK HEX/CARDS) === */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
         }
 
-        /* Skills Section */
-        .skills-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            justify-content: center;
+        .skill-card {
+            background: var(--bat-card);
+            border: 1px solid var(--bat-border);
+            border-top: 3px solid var(--bat-border);
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
         }
 
-        .skill-badge {
-            background-color: var(--royal-blue);
-            color: var(--white);
-            padding: 10px 20px;
-            border-radius: 5px;
-            border-left: 4px solid var(--gold);
-            font-size: 1.1rem;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            cursor: default;
-        }
-
-        .skill-badge:hover {
+        .skill-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0, 51, 102, 0.2);
-            background-color: var(--gold);
-            color: var(--royal-blue);
-            border-left-color: var(--royal-blue);
+            border-top-color: var(--bat-yellow);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 -2px 15px var(--bat-yellow-glow);
         }
 
-        /* Experience Timeline */
+        .skill-icon-row {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            color: var(--text-main);
+            transition: color 0.3s;
+        }
+        
+        .skill-card:hover .skill-icon-row {
+            color: var(--bat-yellow);
+        }
+
+        .skill-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: #FFF;
+        }
+
+        .skill-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* === EXPERIENCE TIMELINE === */
         .timeline {
-            border-left: 3px solid var(--gold);
-            padding-left: 30px;
-            margin-left: 20px;
+            position: relative;
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 20px;
+            height: 100%;
+            width: 2px;
+            background: var(--bat-border);
         }
 
         .timeline-item {
-            margin-bottom: 40px;
             position: relative;
+            padding-left: 65px;
+            margin-bottom: 60px;
         }
 
-        .timeline-item::before {
-            content: '';
+        .timeline-dot {
             position: absolute;
-            left: -38px;
+            left: 13px;
             top: 5px;
-            width: 13px;
-            height: 13px;
-            border-radius: 50%;
-            background-color: var(--royal-blue);
-            border: 3px solid var(--gold);
+            width: 16px;
+            height: 16px;
+            background: var(--gotham-black);
+            border: 2px solid var(--text-muted);
+            transform: rotate(45deg); /* Diamond shape for edge */
+            transition: all 0.3s;
         }
 
-        .timeline-title {
-            font-size: 1.5rem;
-            color: var(--royal-blue);
+        .timeline-item:hover .timeline-dot {
+            background: var(--bat-yellow);
+            border-color: var(--bat-yellow);
+            box-shadow: 0 0 15px var(--bat-yellow);
+            transform: rotate(45deg) scale(1.2);
+        }
+
+        .timeline-date {
+            font-family: var(--font-body);
+            color: var(--bat-yellow);
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .timeline-role {
+            font-size: 1.8rem;
+            color: #FFF;
             margin-bottom: 5px;
         }
 
-        .timeline-subtitle {
-            font-style: italic;
-            color: var(--text-light);
-            margin-bottom: 15px;
+        .timeline-company {
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
         }
 
         .timeline-item ul {
-            list-style-type: square;
-            padding-left: 20px;
-            color: var(--text-light);
+            list-style: none;
         }
 
         .timeline-item ul li {
-            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            color: var(--text-main);
+            font-size: 1rem;
         }
 
-        /* Projects Section */
+        .timeline-item ul li::before {
+            content: '>';
+            position: absolute;
+            left: 0;
+            color: var(--bat-yellow);
+            font-family: monospace;
+            font-weight: bold;
+        }
+
+        /* === PROJECTS (DARK 3D TILT CARDS) === */
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            perspective: 1000px;
         }
 
         .project-card {
-            background-color: var(--card-bg);
-            border: 1px solid #E0E0E0;
-            border-top: 5px solid var(--royal-blue);
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: var(--bat-grey);
+            border: 1px solid var(--bat-border);
+            padding: 40px 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out, border-color 0.3s;
+            position: relative;
         }
 
         .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 20px rgba(0, 51, 102, 0.15);
-            border-top-color: var(--gold);
+            border-color: rgba(251, 192, 45, 0.3);
         }
 
         .project-card h3 {
             font-size: 1.6rem;
-            margin-bottom: 5px;
+            margin-bottom: 10px;
+            color: #FFF;
+            transform: translateZ(30px);
         }
 
-        .project-card .role {
-            color: var(--gold);
-            font-weight: bold;
-            margin-bottom: 15px;
+        .project-role {
+            color: var(--bat-yellow);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
             display: block;
+            transform: translateZ(20px);
         }
 
         .project-card ul {
-            padding-left: 20px;
-            color: var(--text-light);
+            list-style: none;
+            transform: translateZ(20px);
+            color: var(--text-muted);
         }
 
         .project-card ul li {
-            margin-bottom: 8px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .project-card ul li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 4px;
+            height: 4px;
+            background: var(--bat-yellow);
         }
 
-        /* Education & Certifications */
-        .two-col {
+        /* === CERTIFICATIONS & EDUCATION === */
+        .edu-cert-wrapper {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 40px;
+            gap: 50px;
         }
 
-        .ed-card, .cert-card {
-            background: var(--card-bg);
-            padding: 20px;
-            margin-bottom: 20px;
-            border-left: 4px solid var(--royal-blue);
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        .badge-shelf {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
         }
 
-        .cert-card {
+        .cert-badge {
             display: flex;
             align-items: center;
-            border-left: 4px solid var(--gold);
+            background: var(--bat-card);
+            border: 1px solid var(--bat-border);
+            padding: 18px 20px;
+            transition: all 0.3s;
         }
 
-        .cert-card i {
+        .cert-badge:hover {
+            background: var(--bat-grey);
+            border-left: 4px solid var(--bat-yellow);
+            transform: translateX(10px);
+            box-shadow: -5px 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .cert-badge i {
             font-size: 1.5rem;
-            color: var(--royal-blue);
-            margin-right: 15px;
+            color: var(--text-muted);
+            margin-right: 20px;
+            transition: color 0.3s;
         }
 
-        /* Contact Section */
+        .cert-badge:hover i {
+            color: var(--bat-yellow);
+        }
+
+        .edu-card {
+            margin-bottom: 40px;
+            background: var(--bat-card);
+            padding: 30px;
+            border: 1px solid var(--bat-border);
+            position: relative;
+        }
+        
+        .edu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--bat-border);
+            transition: background 0.3s;
+        }
+
+        .edu-card:hover::before {
+            background: var(--bat-yellow);
+        }
+        
+        .edu-card h3 {
+            font-size: 1.5rem;
+            color: #FFF;
+            margin-bottom: 5px;
+        }
+        
+        .edu-card h4 {
+            font-size: 1rem;
+            color: var(--bat-yellow);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        /* === CONTACT SECTION === */
         #contact {
             text-align: center;
-            background-color: var(--royal-blue);
-            color: var(--white);
-            padding: 60px 20px;
-            max-width: 100%;
-            border-top: 4px solid var(--gold);
+            background: #000000;
+            padding: 100px 20px;
+            border-top: 1px solid var(--bat-border);
+            position: relative;
         }
 
-        #contact h2 {
-            color: var(--white);
-            border-bottom-color: var(--gold);
-        }
-
-        .contact-info {
+        .contact-links {
             display: flex;
             justify-content: center;
-            gap: 40px;
+            gap: 25px;
+            margin-top: 50px;
             flex-wrap: wrap;
-            margin-top: 30px;
-            font-size: 1.2rem;
         }
 
-        .contact-info a {
-            color: var(--gold);
-            text-decoration: none;
-            transition: color 0.3s ease;
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            background: var(--bat-card);
+            border: 1px solid var(--bat-border);
+            padding: 15px 30px;
+            color: var(--text-main);
+            transition: all 0.3s;
+            clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
         }
 
-        .contact-info a:hover {
-            color: var(--white);
+        .contact-item:hover {
+            background: var(--bat-yellow);
+            color: var(--gotham-black);
+            border-color: var(--bat-yellow);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(251, 192, 45, 0.2);
         }
 
-        /* Animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeIn 1s ease forwards;
+        .contact-item i {
+            color: var(--bat-yellow);
+            transition: color 0.3s;
+        }
+        
+        .contact-item:hover i {
+            color: var(--gotham-black);
         }
 
-        @keyframes fadeIn {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .delay-1 { animation-delay: 0.2s; }
-        .delay-2 { animation-delay: 0.4s; }
-        .delay-3 { animation-delay: 0.6s; }
-
-        /* Responsive Design */
+        /* === RESPONSIVE DESIGN === */
         @media (max-width: 768px) {
-            #hero h1 { font-size: 2.5rem; }
-            #hero h3 { font-size: 1.4rem; }
-            .two-col { grid-template-columns: 1fr; }
-            nav a { display: block; margin: 10px 0; }
-            .contact-info { flex-direction: column; gap: 20px; }
+            .hero-name { font-size: 3.5rem; }
+            .typewriter { font-size: 1.2rem; }
+            .edu-cert-wrapper { grid-template-columns: 1fr; }
+            .timeline::before { left: 10px; }
+            .timeline-dot { left: 3px; }
+            .timeline-item { padding-left: 40px; }
+            .nav-content { gap: 20px; font-size: 0.9rem; }
+            .contact-links { flex-direction: column; align-items: stretch; }
+            .contact-item { justify-content: center; clip-path: none; border-radius: 4px; }
         }
     </style>
 </head>
 <body>
 
+    <!-- Custom Cursor -->
+    <div class="cursor-glow" id="cursor"></div>
+
+    <!-- Navigation -->
     <nav>
-        <a href="#hero">Home</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#education">Education & Certs</a>
-        <a href="#contact">Contact</a>
+        <div class="nav-content">
+            <a href="#hero">Home</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#contact">Contact</a>
+        </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="hero" class="fade-in">
-        <h1>Aravind Pappala</h1>
-        <h3>AI Engineer</h3>
-        <p>AI Engineer with hands-on experience in Generative AI, LLMs, AI Agents, and Edge AI deployment using NVIDIA Jetson Nano/Orin Nano. Skilled in building and deploying machine learning and deep learning models using TensorFlow, OpenCV, and PyTorch. Strong background in cloud-integrated AI applications, model optimization for edge devices, and containerized deployment. Passionate about solving real-world problems using applied AI.</p>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills" class="fade-in delay-1">
-        <h2>Technical Skills</h2>
-        <div class="skills-container">
-            <span class="skill-badge"><i class="fa-solid fa-brain"></i> AI/ML & Gen AI: Python, TensorFlow, PyTorch, OpenCV, Scikit-learn, Transformers, LLMs (LLAMA, Mistral, GPT)</span>
-            <span class="skill-badge"><i class="fa-solid fa-microchip"></i> NVIDIA Edge AI: Jetson Nano, Orin Nano, JetPack SDK, TensorRT, DeepStream</span>
-            <span class="skill-badge"><i class="fa-solid fa-robot"></i> Generative AI: Prompt Engineering, LangChain, Vector DBs, RAG pipelines, Hugging Face Transformers</span>
-            <span class="skill-badge"><i class="fa-solid fa-network-wired"></i> AI Agents: LangGraph</span>
-            <span class="skill-badge"><i class="fa-brands fa-docker"></i> Deployment & DevOps: Docker, Kubernetes, CI/CD (GitHub Actions, Jenkins)</span>
-            <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Cloud Platforms: AWS, Azure, GCP</span>
-            <span class="skill-badge"><i class="fa-solid fa-chart-line"></i> Visualization & APIs: Python Flask, Streamlit</span>
-            <span class="skill-badge"><i class="fa-brands fa-git-alt"></i> Version Control: Git, GitHub</span>
-            <span class="skill-badge"><i class="fa-solid fa-headset"></i> ServiceNow: ITSM & HRSD</span>
-        </div>
+    <section id="hero">
+        <h1 class="hero-name fade-up">Aravind Pappala</h1>
+        <div class="typewriter" id="typewriter"></div>
+        <p class="hero-summary fade-up" style="transition-delay: 0.2s;">
+            AI Engineer with hands-on experience in Generative AI, LLMs, AI Agents, and Edge AI deployment. Skilled in building and deploying machine learning models and cloud-integrated applications. Passionate about solving real-world problems using applied AI.
+        </p>
+        <a href="#experience" class="btn fade-up" style="transition-delay: 0.4s;">Initialize Overview</a>
     </section>
 
     <!-- Experience Section -->
-    <section id="experience" class="fade-in delay-2">
-        <h2>Work Experience</h2>
+    <section id="experience" class="container">
+        <h2 class="section-title fade-up">Professional Intel</h2>
         <div class="timeline">
-            <div class="timeline-item">
-                <h3 class="timeline-title">AI & Cloud Engineer</h3>
-                <p class="timeline-subtitle">Aditya University - Surampalem | Mar 2023 - Present</p>
+            
+            <!-- Accenture (New Role) -->
+            <div class="timeline-item fade-up">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">November 20, 2025 - Present</div>
+                <h3 class="timeline-role">Full Stack LLM Development Engineer</h3>
+                <div class="timeline-company">Accenture</div>
+                <ul>
+                    <li><em>[DESCRIPTION NEEDED] - Please update HTML with your project/role details here.</em></li>
+                </ul>
+            </div>
+
+            <!-- Aditya University -->
+            <div class="timeline-item fade-up">
+                <div class="timeline-dot"></div>
+                <div class="timeline-date">March 2023 - October 20, 2025</div>
+                <h3 class="timeline-role">AI & Cloud Engineer</h3>
+                <div class="timeline-company">Aditya University - Surampalem</div>
                 <ul>
                     <li>Built and deployed custom LLM-based applications with RAG pipelines, integrating OpenAI and Hugging Face models.</li>
-                    <li>Developed AI agents using LangGraph automate Certifications and internships Letter.</li>
+                    <li>Developed AI agents using LangGraph to automate certifications and internship letters.</li>
                     <li>Deployed models on Jetson Nano/Orin Nano, optimizing TensorFlow/Keras models with TensorRT for real-time inference.</li>
                     <li>Booted and configured NVIDIA Jetson platforms using JetPack SDK and Docker-based pipelines.</li>
                     <li>Designed containerized Gen AI microservices for local inference and served them via FastAPI and Streamlit dashboards.</li>
@@ -360,114 +627,276 @@
                     <li>Led workshops on AI deployment on edge devices and cloud.</li>
                 </ul>
             </div>
+
         </div>
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="fade-in delay-3">
-        <h2>Projects</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <h3>mPOD - AI-Powered Interviewing Pod</h3>
-                <span class="role">Role: AI Engineer</span>
-                <ul>
-                    <li><strong>Technologies Used:</strong> Amazon Rekognition, Cosine-Similarity, LLM (Gemini-2.0-pro)</li>
-                    <li>Developed face direction, eye gaze, and emotion tracking to analyze candidate engagement during interviews.</li>
-                    <li>Integrated IoT-based lighting system where a red light indicates face misalignment, and a green light confirms proper alignment.</li>
-                    <li>Worked with developers to build an AI-enabled interview portal for automated assessments.</li>
-                </ul>
-            </div>
+    <section id="projects" style="background: var(--gotham-black); border-top: 1px solid var(--bat-border); border-bottom: 1px solid var(--bat-border);">
+        <div class="container">
+            <h2 class="section-title fade-up">Active Directives</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card fade-up tilt-card">
+                    <h3>mPOD - AI-Powered Interviewing Pod</h3>
+                    <span class="project-role">AI Engineer</span>
+                    <ul>
+                        <li><strong>Tech Core:</strong> Amazon Rekognition, Cosine-Similarity, Gemini-2.0-pro</li>
+                        <li>Developed face direction, eye gaze, and emotion tracking to analyze candidate engagement during interviews.</li>
+                        <li>Integrated IoT-based lighting system where a red light indicates face misalignment, and a green light confirms proper alignment.</li>
+                        <li>Worked with developers to build an AI-enabled interview portal for automated assessments.</li>
+                    </ul>
+                </div>
 
-            <div class="project-card">
-                <h3>Spotlight - AI Face Detection System</h3>
-                <span class="role">Role: AI Engineer</span>
-                <ul>
-                    <li>Developed and deployed deep learning models to identify faces under partial visibility.</li>
-                    <li>Used AWS for cloud-based inference, and OpenCV + TensorFlow for model training and real-time detection.</li>
-                </ul>
-            </div>
+                <div class="project-card fade-up tilt-card">
+                    <h3>Spotlight - AI Face Detection System</h3>
+                    <span class="project-role">AI Engineer</span>
+                    <ul>
+                        <li><strong>Tech Core:</strong> AWS, OpenCV, TensorFlow</li>
+                        <li>Developed and deployed deep learning models to identify faces under partial visibility.</li>
+                        <li>Used AWS for cloud-based inference, and OpenCV + TensorFlow for model training and real-time detection.</li>
+                    </ul>
+                </div>
 
-            <div class="project-card">
-                <h3>Teams Agent</h3>
-                <span class="role">Role: AI Engineer</span>
-                <ul>
-                    <li>Developed an AI Agent using Power Automate and integrated into Teams, for organisation Level.</li>
-                    <li>An automatic Leave Apply, Permission Apply, Holiday checker, Event Creator, etc.</li>
-                    <li>Designed to eliminate manual HR tasks, boosting employee productivity and ensuring seamless communication.</li>
-                </ul>
+                <div class="project-card fade-up tilt-card">
+                    <h3>Teams Agent</h3>
+                    <span class="project-role">AI Engineer</span>
+                    <ul>
+                        <li><strong>Tech Core:</strong> Power Automate, MS Teams</li>
+                        <li>Developed an AI Agent using Power Automate and integrated into Teams at the organizational level.</li>
+                        <li>Automated leave applications, permission requests, holiday checking, and event creation.</li>
+                        <li>Designed to eliminate manual HR tasks, boosting employee productivity and ensuring seamless communication.</li>
+                    </ul>
+                </div>
+
             </div>
         </div>
     </section>
 
-    <!-- Education & Certifications Section -->
-    <section id="education" class="fade-in">
-        <div class="two-col">
-            <div>
-                <h2>Education</h2>
-                <div class="ed-card">
-                    <h3>Bachelor of Technology</h3>
-                    <p><strong>Aditya Engineering College</strong></p>
-                    <p>Major in Mechanical Engineering.</p>
-                    <p>Worked on both Core related & Technical related Engineering Methodologies, gained 7.05 CGPA.</p>
+    <!-- Skills Section -->
+    <section id="skills" class="container">
+        <h2 class="section-title fade-up">Tactical Arsenal</h2>
+        <div class="skills-grid">
+            
+            <div class="skill-card fade-up">
+                <div class="skill-icon-row">
+                    <i class="devicon-python-plain"></i>
+                    <i class="devicon-tensorflow-original"></i>
+                    <i class="devicon-pytorch-original"></i>
                 </div>
-                <div class="ed-card">
-                    <h3>Intermediate with MPC</h3>
-                    <p><strong>Tirumala Junior College</strong></p>
-                    <p>Secured 950 out of 1000. Strong in Mathematics & Problem Solving.</p>
+                <h3>AI/ML & Gen AI</h3>
+                <p>Python, TensorFlow, PyTorch, OpenCV, Scikit-learn, Transformers, LLMs (LLaMA, Mistral, GPT)</p>
+            </div>
+
+            <div class="skill-card fade-up">
+                <div class="skill-icon-row">
+                    <i class="fa-solid fa-microchip"></i>
+                </div>
+                <h3>NVIDIA Edge AI</h3>
+                <p>Jetson Nano, Orin Nano, JetPack SDK, TensorRT, DeepStream</p>
+            </div>
+
+            <div class="skill-card fade-up">
+                <div class="skill-icon-row">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <h3>Generative AI & Agents</h3>
+                <p>Prompt Engineering, LangChain, LangGraph, Vector DBs, RAG pipelines, Hugging Face</p>
+            </div>
+
+            <div class="skill-card fade-up">
+                <div class="skill-icon-row">
+                    <i class="devicon-docker-plain"></i>
+                    <i class="devicon-kubernetes-plain"></i>
+                </div>
+                <h3>Deployment & DevOps</h3>
+                <p>Docker, Kubernetes, CI/CD (GitHub Actions, Jenkins)</p>
+            </div>
+
+            <div class="skill-card fade-up">
+                <div class="skill-icon-row">
+                    <i class="devicon-amazonwebservices-original"></i>
+                    <i class="devicon-azure-plain"></i>
+                    <i class="devicon-googlecloud-plain"></i>
+                </div>
+                <h3>Cloud Platforms</h3>
+                <p>AWS, Azure, GCP</p>
+            </div>
+
+            <div class="skill-card fade-up">
+                <div class="skill-icon-row">
+                    <i class="devicon-git-plain"></i>
+                    <i class="devicon-github-original"></i>
+                </div>
+                <h3>Tools & Visualization</h3>
+                <p>Git, GitHub, Python Flask, Streamlit, ServiceNow (ITSM & HRSD)</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section class="container fade-up">
+        <h2 class="section-title">Clearance & Training</h2>
+        <div class="edu-cert-wrapper">
+            
+            <!-- Education -->
+            <div>
+                <div class="edu-card">
+                    <h3>Bachelor of Technology</h3>
+                    <h4>Aditya Engineering College</h4>
+                    <p style="color: var(--text-muted);">Major in Mechanical Engineering. Worked on core and technical engineering methodologies; graduated with a 7.05 CGPA.</p>
+                </div>
+                <div class="edu-card">
+                    <h3>Intermediate (MPC)</h3>
+                    <h4>Tirumala Junior College</h4>
+                    <p style="color: var(--text-muted);">Secured 950 out of 1000. Strong foundation in Mathematics & Problem Solving.</p>
                 </div>
             </div>
-            
-            <div>
-                <h2>Certifications</h2>
-                <div class="cert-card">
-                    <i class="fa-solid fa-award"></i>
+
+            <!-- Certifications -->
+            <div class="badge-shelf">
+                <div class="cert-badge">
+                    <i class="fa-solid fa-shield-halved"></i>
                     <span>AWS Certified AI Practitioner</span>
                 </div>
-                <div class="cert-card">
-                    <i class="fa-solid fa-award"></i>
+                <div class="cert-badge">
+                    <i class="fa-solid fa-microchip"></i>
                     <span>Microsoft Azure AI Fundamentals</span>
                 </div>
-                <div class="cert-card">
-                    <i class="fa-solid fa-award"></i>
+                <div class="cert-badge">
+                    <i class="fa-solid fa-database"></i>
                     <span>Oracle Gen AI Professional</span>
                 </div>
-                <div class="cert-card">
-                    <i class="fa-solid fa-award"></i>
+                <div class="cert-badge">
+                    <i class="fa-solid fa-server"></i>
                     <span>Microsoft Certified: Azure Administrator</span>
                 </div>
-                <div class="cert-card">
-                    <i class="fa-solid fa-award"></i>
+                <div class="cert-badge">
+                    <i class="fa-solid fa-cloud"></i>
                     <span>Microsoft Azure Fundamentals</span>
                 </div>
             </div>
+
         </div>
     </section>
 
     <!-- Contact Section -->
     <section id="contact">
-        <h2>Contact</h2>
-        <div class="contact-info">
-            <div><i class="fa-solid fa-location-dot"></i> Kothapeta, Peddapuram</div>
-            <div><i class="fa-solid fa-phone"></i> <a href="tel:+917013117735">+91 70131-17735</a></div>
-            <div><i class="fa-solid fa-envelope"></i> <a href="mailto:aravindsaipappala555@gmail.com">aravindsaipappala555@gmail.com</a></div>
+        <h2 class="section-title fade-up">Establish Connection</h2>
+        <p class="fade-up" style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">Transmission secure. Reach out for collaborations, strategic deployments, or technical inquiries.</p>
+        
+        <div class="contact-links fade-up">
+            <a href="mailto:aravindsaipappala555@gmail.com" class="contact-item">
+                <i class="fa-solid fa-envelope"></i> aravindsaipappala555@gmail.com
+            </a>
+            <a href="tel:+917013117735" class="contact-item">
+                <i class="fa-solid fa-phone"></i> +91 70131-17735
+            </a>
+            <div class="contact-item">
+                <i class="fa-solid fa-location-crosshairs"></i> Kothapeta, Peddapuram
+            </div>
+        </div>
+        
+        <div class="contact-links fade-up" style="margin-top: 20px;">
+            <a href="[LINK NEEDED]" target="_blank" class="contact-item" title="Please update HTML with your LinkedIn">
+                <i class="devicon-linkedin-plain"></i> Secure Profile (LinkedIn)
+            </a>
+            <a href="[LINK NEEDED]" target="_blank" class="contact-item" title="Please update HTML with your GitHub">
+                <i class="devicon-github-original"></i> Code Vault (GitHub)
+            </a>
         </div>
     </section>
 
-    <!-- Simple script to trigger animations on scroll -->
+    <!-- === SCRIPTS === -->
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.animationPlayState = 'running';
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1 });
+        // 1. Custom Bat-Cursor Glow
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
 
-            document.querySelectorAll('.fade-in').forEach(section => {
-                section.style.animationPlayState = 'paused';
-                observer.observe(section);
+        document.addEventListener('mousedown', () => {
+            cursor.style.transform = 'translate(-50%, -50%) scale(0.5)';
+            cursor.style.opacity = '1';
+        });
+        document.addEventListener('mouseup', () => {
+            cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+            cursor.style.opacity = '0.6';
+        });
+
+        // 2. Typewriter Effect
+        const phrases = ["AI Engineer", "Full Stack LLM Developer", "Edge AI Specialist"];
+        let i = 0;
+        let j = 0;
+        let isDeleting = false;
+        const speed = 100;
+        const elem = document.getElementById("typewriter");
+
+        function type() {
+            const currentPhrase = phrases[i];
+            if (isDeleting) {
+                elem.innerHTML = currentPhrase.substring(0, j - 1);
+                j--;
+            } else {
+                elem.innerHTML = currentPhrase.substring(0, j + 1);
+                j++;
+            }
+
+            let typeSpeed = speed;
+            if (isDeleting) typeSpeed /= 2;
+
+            if (!isDeleting && j === currentPhrase.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && j === 0) {
+                isDeleting = false;
+                i = (i + 1) % phrases.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+        setTimeout(type, 1000);
+
+        // 3. Intersection Observer for Fade-Up Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // 4. Vanilla JS 3D Tilt Effect for Project Cards
+        const cards = document.querySelectorAll('.tilt-card');
+        
+        cards.forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -8;
+                const rotateY = ((x - centerX) / centerX) * 8;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
             });
         });
     </script>
