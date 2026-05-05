@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aravind Pappala | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --royal-blue: #003366;
+            --gold: #D4AF37;
+            --ivory: #FFFFF0;
+            --white: #FFFFFF;
+            --text-main: #333333;
+            --text-light: #555555;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: var(--ivory);
+            color: var(--text-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            color: var(--royal-blue);
+            font-weight: normal;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: var(--royal-blue);
+            padding: 15px 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* Hero Section */
+        #hero {
+            text-align: center;
+            padding: 120px 20px;
+            background: linear-gradient(rgba(255, 255, 240, 0.9), rgba(255, 255, 240, 0.9)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" opacity="0.05"><rect width="100" height="100" fill="%23003366"/></svg>');
+            border-bottom: 4px solid var(--gold);
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        #hero h3 {
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 25px;
+        }
+
+        #hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--text-light);
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .skill-badge {
+            background-color: var(--royal-blue);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 5px;
+            border-left: 4px solid var(--gold);
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: default;
+        }
+
+        .skill-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 51, 102, 0.2);
+            background-color: var(--gold);
+            color: var(--royal-blue);
+            border-left-color: var(--royal-blue);
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            border-left: 3px solid var(--gold);
+            padding-left: 30px;
+            margin-left: 20px;
+        }
+
+        .timeline-item {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 5px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background-color: var(--royal-blue);
+            border: 3px solid var(--gold);
+        }
+
+        .timeline-title {
+            font-size: 1.5rem;
+            color: var(--royal-blue);
+            margin-bottom: 5px;
+        }
+
+        .timeline-subtitle {
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        .timeline-item ul {
+            list-style-type: square;
+            padding-left: 20px;
+            color: var(--text-light);
+        }
+
+        .timeline-item ul li {
+            margin-bottom: 8px;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid #E0E0E0;
+            border-top: 5px solid var(--royal-blue);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 51, 102, 0.15);
+            border-top-color: var(--gold);
+        }
+
+        .project-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+
+        .project-card .role {
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .project-card ul {
+            padding-left: 20px;
+            color: var(--text-light);
+        }
+
+        .project-card ul li {
+            margin-bottom: 8px;
+        }
+
+        /* Education & Certifications */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .ed-card, .cert-card {
+            background: var(--card-bg);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--royal-blue);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .cert-card {
+            display: flex;
+            align-items: center;
+            border-left: 4px solid var(--gold);
+        }
+
+        .cert-card i {
+            font-size: 1.5rem;
+            color: var(--royal-blue);
+            margin-right: 15px;
+        }
+
+        /* Contact Section */
+        #contact {
+            text-align: center;
+            background-color: var(--royal-blue);
+            color: var(--white);
+            padding: 60px 20px;
+            max-width: 100%;
+            border-top: 4px solid var(--gold);
+        }
+
+        #contact h2 {
+            color: var(--white);
+            border-bottom-color: var(--gold);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            font-size: 1.2rem;
+        }
+
+        .contact-info a {
+            color: var(--gold);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--white);
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #hero h1 { font-size: 2.5rem; }
+            #hero h3 { font-size: 1.4rem; }
+            .two-col { grid-template-columns: 1fr; }
+            nav a { display: block; margin: 10px 0; }
+            .contact-info { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#hero">Home</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education & Certs</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="fade-in">
+        <h1>Aravind Pappala</h1>
+        <h3>AI Engineer</h3>
+        <p>AI Engineer with hands-on experience in Generative AI, LLMs, AI Agents, and Edge AI deployment using NVIDIA Jetson Nano/Orin Nano. Skilled in building and deploying machine learning and deep learning models using TensorFlow, OpenCV, and PyTorch. Strong background in cloud-integrated AI applications, model optimization for edge devices, and containerized deployment. Passionate about solving real-world problems using applied AI.</p>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="fade-in delay-1">
+        <h2>Technical Skills</h2>
+        <div class="skills-container">
+            <span class="skill-badge"><i class="fa-solid fa-brain"></i> AI/ML & Gen AI: Python, TensorFlow, PyTorch, OpenCV, Scikit-learn, Transformers, LLMs (LLAMA, Mistral, GPT)</span>
+            <span class="skill-badge"><i class="fa-solid fa-microchip"></i> NVIDIA Edge AI: Jetson Nano, Orin Nano, JetPack SDK, TensorRT, DeepStream</span>
+            <span class="skill-badge"><i class="fa-solid fa-robot"></i> Generative AI: Prompt Engineering, LangChain, Vector DBs, RAG pipelines, Hugging Face Transformers</span>
+            <span class="skill-badge"><i class="fa-solid fa-network-wired"></i> AI Agents: LangGraph</span>
+            <span class="skill-badge"><i class="fa-brands fa-docker"></i> Deployment & DevOps: Docker, Kubernetes, CI/CD (GitHub Actions, Jenkins)</span>
+            <span class="skill-badge"><i class="fa-solid fa-cloud"></i> Cloud Platforms: AWS, Azure, GCP</span>
+            <span class="skill-badge"><i class="fa-solid fa-chart-line"></i> Visualization & APIs: Python Flask, Streamlit</span>
+            <span class="skill-badge"><i class="fa-brands fa-git-alt"></i> Version Control: Git, GitHub</span>
+            <span class="skill-badge"><i class="fa-solid fa-headset"></i> ServiceNow: ITSM & HRSD</span>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="fade-in delay-2">
+        <h2>Work Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3 class="timeline-title">AI & Cloud Engineer</h3>
+                <p class="timeline-subtitle">Aditya University - Surampalem | Mar 2023 - Present</p>
+                <ul>
+                    <li>Built and deployed custom LLM-based applications with RAG pipelines, integrating OpenAI and Hugging Face models.</li>
+                    <li>Developed AI agents using LangGraph automate Certifications and internships Letter.</li>
+                    <li>Deployed models on Jetson Nano/Orin Nano, optimizing TensorFlow/Keras models with TensorRT for real-time inference.</li>
+                    <li>Booted and configured NVIDIA Jetson platforms using JetPack SDK and Docker-based pipelines.</li>
+                    <li>Designed containerized Gen AI microservices for local inference and served them via FastAPI and Streamlit dashboards.</li>
+                    <li>Integrated models with cloud storage (S3) for scalable data ingestion and result storage.</li>
+                    <li>Led workshops on AI deployment on edge devices and cloud.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="fade-in delay-3">
+        <h2>Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>mPOD - AI-Powered Interviewing Pod</h3>
+                <span class="role">Role: AI Engineer</span>
+                <ul>
+                    <li><strong>Technologies Used:</strong> Amazon Rekognition, Cosine-Similarity, LLM (Gemini-2.0-pro)</li>
+                    <li>Developed face direction, eye gaze, and emotion tracking to analyze candidate engagement during interviews.</li>
+                    <li>Integrated IoT-based lighting system where a red light indicates face misalignment, and a green light confirms proper alignment.</li>
+                    <li>Worked with developers to build an AI-enabled interview portal for automated assessments.</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <h3>Spotlight - AI Face Detection System</h3>
+                <span class="role">Role: AI Engineer</span>
+                <ul>
+                    <li>Developed and deployed deep learning models to identify faces under partial visibility.</li>
+                    <li>Used AWS for cloud-based inference, and OpenCV + TensorFlow for model training and real-time detection.</li>
+                </ul>
+            </div>
+
+            <div class="project-card">
+                <h3>Teams Agent</h3>
+                <span class="role">Role: AI Engineer</span>
+                <ul>
+                    <li>Developed an AI Agent using Power Automate and integrated into Teams, for organisation Level.</li>
+                    <li>An automatic Leave Apply, Permission Apply, Holiday checker, Event Creator, etc.</li>
+                    <li>Designed to eliminate manual HR tasks, boosting employee productivity and ensuring seamless communication.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certifications Section -->
+    <section id="education" class="fade-in">
+        <div class="two-col">
+            <div>
+                <h2>Education</h2>
+                <div class="ed-card">
+                    <h3>Bachelor of Technology</h3>
+                    <p><strong>Aditya Engineering College</strong></p>
+                    <p>Major in Mechanical Engineering.</p>
+                    <p>Worked on both Core related & Technical related Engineering Methodologies, gained 7.05 CGPA.</p>
+                </div>
+                <div class="ed-card">
+                    <h3>Intermediate with MPC</h3>
+                    <p><strong>Tirumala Junior College</strong></p>
+                    <p>Secured 950 out of 1000. Strong in Mathematics & Problem Solving.</p>
+                </div>
+            </div>
+            
+            <div>
+                <h2>Certifications</h2>
+                <div class="cert-card">
+                    <i class="fa-solid fa-award"></i>
+                    <span>AWS Certified AI Practitioner</span>
+                </div>
+                <div class="cert-card">
+                    <i class="fa-solid fa-award"></i>
+                    <span>Microsoft Azure AI Fundamentals</span>
+                </div>
+                <div class="cert-card">
+                    <i class="fa-solid fa-award"></i>
+                    <span>Oracle Gen AI Professional</span>
+                </div>
+                <div class="cert-card">
+                    <i class="fa-solid fa-award"></i>
+                    <span>Microsoft Certified: Azure Administrator</span>
+                </div>
+                <div class="cert-card">
+                    <i class="fa-solid fa-award"></i>
+                    <span>Microsoft Azure Fundamentals</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Contact</h2>
+        <div class="contact-info">
+            <div><i class="fa-solid fa-location-dot"></i> Kothapeta, Peddapuram</div>
+            <div><i class="fa-solid fa-phone"></i> <a href="tel:+917013117735">+91 70131-17735</a></div>
+            <div><i class="fa-solid fa-envelope"></i> <a href="mailto:aravindsaipappala555@gmail.com">aravindsaipappala555@gmail.com</a></div>
+        </div>
+    </section>
+
+    <!-- Simple script to trigger animations on scroll -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.fade-in').forEach(section => {
+                section.style.animationPlayState = 'paused';
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
